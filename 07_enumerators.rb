@@ -39,3 +39,16 @@ end
 p result
 
 p %w[a b].each_with_object({}) { |w, h| h[w] = 1 } # rubocop:disable Style/ReduceToHash
+
+nums = [4, -7, 2]
+
+p(nums.sort_by(&:abs)) # equal to { |n| n.abs }
+p(nums.max_by(&:-@)) # equal to { |n| -n }
+p [].reduce(10) { |acc, n| acc + n }
+
+nums = [5, 8]
+
+r = nums.each_with_index { |n, i| n * i }
+p r
+p(nums.map.with_index { |n, i| n * i })
+p(nums.select.with_index { |_n, i| i.zero? })
