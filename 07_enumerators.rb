@@ -29,12 +29,11 @@ p evens([1, 4, 6])
 
 p %w[x yy].reduce([]) { |acc, w| acc << w.size }
 
-# rubocop:disable Style/EachWithObject, Style/ReduceToHash
+# rubocop:disable-next Style/EachWithObject, Style/ReduceToHash
 result = %w[a b].reduce({}) do |h, w|
   h[w] = 1
   h
 end
-# rubocop:enable Style/EachWithObject, Style/ReduceToHash
 
 p result
 

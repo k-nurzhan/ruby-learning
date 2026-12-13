@@ -19,7 +19,7 @@ wrap do
   puts 'c'
 end
 
-# rubocop:disable Style/MapIntoArray
+# rubocop:disable-next Style/MapIntoArray
 def my_map(array)
   raise ArgumentError, 'block required' unless block_given?
 
@@ -27,7 +27,6 @@ def my_map(array)
   array.each { |item| result << yield(item) }
   result
 end
-# rubocop:enable Style/MapIntoArray
 
 p my_map([1, 2, 3]) { |n| n * 10 }
 p my_map(%w[a b], &:upcase)

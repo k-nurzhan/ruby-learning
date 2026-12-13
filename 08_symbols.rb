@@ -18,6 +18,5 @@ p h[:status]
 p h['status']
 p h[:status] == 'paid'
 p h[:status].equal?(:paid)
-# rubocop:disable Lint/SymbolConversion
+# rubocop:disable-next Lint/SymbolConversion
 p 'paid'.to_sym.equal?(:paid)
-# rubocop:enable Lint/SymbolConversion

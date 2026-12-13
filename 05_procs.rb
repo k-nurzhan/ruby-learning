@@ -15,13 +15,12 @@ def with_proc
   20
 end
 
-# rubocop:disable Style/RedundantReturn
+# rubocop:disable-next Style/RedundantReturn
 def with_lambda
   la = -> { return 10 }
   la.call
   20
 end
-# rubocop:enable Style/RedundantReturn
 
 p with_proc
 p with_lambda
