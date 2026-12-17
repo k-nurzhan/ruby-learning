@@ -98,4 +98,34 @@ p a.cents
 b = Price.new(150).double
 p b.cents
 p b.class
-p a.zero
+# p a.zero # => NoMethodError: undefined method 'zero' for an instance of Price
+
+# rubocop:disable-next Style/OneClassPerFile
+# Account: example of inheritance
+class Account
+  attr_reader :balance
+
+  def initialize(balance)
+    @balance = balance
+  end
+
+  def fee
+    10
+  end
+
+  def summary
+    "#{balance} - #{fee}"
+  end
+end
+
+# rubocop:disable-next Style/OneClassPerFile
+# Premium: super calls parents method
+class Premium < Account
+  def fee
+    super - 5
+  end
+end
+
+p Premium.new(100).summary
+p Account.new(100).summary
+p Premium.new(50).fee
