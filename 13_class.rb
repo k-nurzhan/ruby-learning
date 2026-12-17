@@ -129,3 +129,27 @@ end
 p Premium.new(100).summary
 p Account.new(100).summary
 p Premium.new(50).fee
+
+# rubocop:disable-next Style/OneClassPerFile
+# User: private methods can't be called from outside the object, but works when called inside of other methods
+class User
+  def initialize(name, password)
+    @name = name
+    @password = password
+  end
+
+  def greet
+    "Hi, #{@name}#{masked}"
+  end
+
+  private
+
+  def masked
+    " (#{'*' * @password.size})"
+  end
+end
+
+u = User.new('Ali', 'abc')
+p u.greet
+p u.respond_to?(:masked)
+p u.masked
