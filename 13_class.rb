@@ -74,3 +74,28 @@ p t.fill
 p t.level
 p t.refill
 p t.level
+
+# rubocop:disable-next Style/OneClassPerFile
+# Price: example of def self.x - gives a new method to the Price
+class Price
+  attr_reader :cents
+
+  def initialize(cents)
+    @cents = cents
+  end
+
+  def self.zero
+    new(0)
+  end
+
+  def double
+    Price.new(cents * 2)
+  end
+end
+
+a = Price.zero
+p a.cents
+b = Price.new(150).double
+p b.cents
+p b.class
+p a.zero
