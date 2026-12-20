@@ -129,3 +129,56 @@ p Folder.stamp
 p Folder.ancestors.include?(Stamp)
 p Note.ancestors.include?(Stamp)
 # p Note.stamp undefined method 'stamp' for class Note (NoMethodError)
+
+# rubocop:disable-next Style/OneClassPerFile
+# Basket: example of enumerable
+class Basket
+  include Enumerable
+
+  def initialize(*items)
+    @items = items
+  end
+
+  def each(&)
+    @items.each(&)
+  end
+end
+
+b = Basket.new(3, 8, 5)
+p(b.map { |n| n * 2 })
+p b.select(&:even?)
+p b.sort
+p b.include?(5)
+p Basket.ancestors.first(2)
+
+# rubocop:disable-next Style/OneClassPerFile
+# Shelf: example of Enumerable
+class Shelf
+  include Enumerable
+
+  def initialize(*books)
+    @books = books
+  end
+
+  def each
+    @books.each { |b| yield b.upcase }
+  end
+
+  def count
+    'many'
+  end
+end
+
+# rubocop:disable-next Style/OneClassPerFile
+# Crate: example of Enumerable
+class Crate
+  include Enumerable
+end
+
+s = Shelf.new('ruby', 'go', 'sql')
+p s.map(&:size)
+p s.min_by(&:size)
+p s.count
+p s.to_a
+p s.first
+# p Crate.new.map { |x| x } 'Enumerable#map': undefined method 'each' for an instance of Crate (NoMethodError
