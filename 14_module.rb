@@ -182,3 +182,64 @@ p s.count
 p s.to_a
 p s.first
 # p Crate.new.map { |x| x } 'Enumerable#map': undefined method 'each' for an instance of Crate (NoMethodError
+
+# rubocop:disable-next Style/OneClassPerFile
+# Size: example of Comparable
+class Size
+  include Comparable
+
+  attr_reader :cem
+
+  def initialize(cem)
+    @cem = cem
+  end
+
+  def <=>(other)
+    cem <=> other.cem
+  end
+end
+
+s = Size.new(30)
+m = Size.new(50)
+p 3 <=> 5
+p s < m
+p s == Size.new(30)
+p m.between?(s, Size.new(60))
+p [m, s].max.cem
+
+# rubocop:disable-next Style/OneClassPerFile
+# Task: example of Comparable
+class Task
+  include Comparable
+
+  attr_reader :title, :priority
+
+  def initialize(title, priority)
+    @title = title
+    @priority = priority
+  end
+
+  def <=>(other)
+    other.priority <=> priority
+  end
+end
+
+# rubocop:disable-next Style/OneClassPerFile
+# Plain: example of Comparable
+class Plain
+  def initialize(num)
+    @num = num
+  end
+end
+
+a = Task.new('mail', 1)
+b = Task.new('deploy', 3)
+c = Task.new('call', 1)
+x = Plain.new(1)
+y = Plain.new(1)
+
+p a > b
+p a == c
+p [a, b, c].min.title
+p x == y
+p x < y
