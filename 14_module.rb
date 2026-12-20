@@ -80,4 +80,52 @@ end
 p Tea.new.label
 p Cake.new.label
 p Cake.ancestors.first(2)
-p Box.new.label
+# p Box.new.label 'Priced#label': undefined local variable or method 'name' for an instance of Box (NameError)
+
+# rubocop:disable-next Style/OneClassPerFile
+# Finder: module extend gives method to objects who called method
+module Finder
+  def find_by_name(name)
+    "#{self} found #{name}"
+  end
+end
+
+# rubocop:disable-next Style/OneClassPerFile
+# User: class to show extend
+class User
+  extend Finder
+end
+
+p User.find_by_name('ann')
+p User.ancestors.include?(Finder)
+# p User.new.find_by_name('ann') undefined method 'find_by_name' for an instance of User (NoMethodError)
+
+# rubocop:disable-next Style/OneClassPerFile
+# Stamp: practical example of extend
+module Stamp
+  def stamp
+    "[#{self}]"
+  end
+end
+
+# rubocop:disable-next Style/OneClassPerFile
+# Example class with include
+class Note
+  include Stamp
+
+  def to_s
+    'note'
+  end
+end
+
+# rubocop:disable-next Style/OneClassPerFile
+# Folder: example class
+class Folder
+  extend Stamp
+end
+
+p Note.new.stamp
+p Folder.stamp
+p Folder.ancestors.include?(Stamp)
+p Note.ancestors.include?(Stamp)
+# p Note.stamp undefined method 'stamp' for class Note (NoMethodError)
