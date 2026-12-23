@@ -10,8 +10,14 @@ end
 p average(10, 2)
 p average(10, 0)
 
+class PageError < StandardError
+end
+
 def page_from(params)
-  Integer(params.fetch('page'))
+  num = Integer(params.fetch('page'))
+  raise PageError, "page numbers must be positive #{num}" if num < 1
+
+  num
 rescue KeyError => e
   puts "no_key: #{e.message}"
   1
@@ -20,6 +26,16 @@ rescue ArgumentError => e
   nil
 end
 
+def show_page(params)
+  "page #{page_from(params)}"
+rescue PageError => e
+  puts "show_page failed: #{e.message}"
+  nil
+end
+
 p page_from({ 'page' => '2' })
 p page_from({})
 p page_from({ 'page' => 'a' })
+p show_page({ 'page' => '3' })
+p show_page({ 'page' => '-5' })
+p show_page({ 'page' => '0' })
