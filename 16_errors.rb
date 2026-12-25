@@ -18,12 +18,14 @@ def page_from(params)
   raise PageError, "page numbers must be positive #{num}" if num < 1
 
   num
-rescue KeyError => e
-  puts "no_key: #{e.message}"
-  1
-rescue ArgumentError => e
-  puts "no_page_num #{e.message}"
-  nil
+rescue KeyError, ArgumentError => e
+  raise PageError, e.message
+  # rescue KeyError => e #old version
+  # puts "no_key: #{e.message}"
+  # 1
+  # rescue ArgumentError => e
+  # puts "no_page_num #{e.message}"
+  # nil
 end
 
 def show_page(params)
@@ -39,3 +41,5 @@ p page_from({ 'page' => 'a' })
 p show_page({ 'page' => '3' })
 p show_page({ 'page' => '-5' })
 p show_page({ 'page' => '0' })
+p show_page({ 'page' => 'a' })
+p show_page({})
